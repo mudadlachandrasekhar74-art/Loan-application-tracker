@@ -1,0 +1,350 @@
+/* ============================================================
+   LoanFlow — Customer Portal Styles
+   ============================================================ */
+
+/* ─── Layout ─────────────────────────────────────────────── */
+#portal-customer {
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+
+/* ─── Sidebar Navigation ─────────────────────────────────── */
+.customer-layout {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.02);
+  border-right: 1px solid var(--border);
+  padding: 24px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.sidebar-item i { width: 18px; text-align: center; font-size: 15px; }
+.sidebar-item:hover { background: rgba(79,142,247,0.08); color: var(--blue-light); }
+.sidebar-item.active {
+  background: linear-gradient(135deg, rgba(79,142,247,0.15), rgba(139,92,246,0.1));
+  color: var(--blue);
+  border-left: 3px solid var(--blue);
+}
+.sidebar-section {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  padding: 16px 14px 6px;
+}
+
+.customer-main {
+  flex: 1;
+  padding: 32px;
+  min-width: 0;
+}
+
+/* ─── Customer Views ─────────────────────────────────────── */
+.customer-view { display: none; }
+.customer-view.active { display: block; }
+
+/* ─── Welcome Banner ─────────────────────────────────────── */
+.welcome-banner {
+  background: linear-gradient(135deg, rgba(79,142,247,0.12), rgba(139,92,246,0.08));
+  border: 1px solid rgba(79,142,247,0.2);
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,142,247,0.1), transparent 70%);
+  pointer-events: none;
+}
+.welcome-title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.welcome-sub { font-size: 14px; color: var(--text-secondary); }
+
+/* ─── Active Loan Card ───────────────────────────────────── */
+.loan-card {
+  padding: 28px;
+  margin-bottom: 28px;
+}
+.loan-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.loan-id {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: monospace;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.loan-type {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+}
+.loan-amount {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--blue);
+  text-align: right;
+}
+.loan-amount-label { font-size: 12px; color: var(--text-muted); text-align: right; }
+
+/* Status Progress Bar */
+.status-progress {
+  margin-top: 20px;
+}
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 8px;
+}
+.progress-steps::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+.progress-fill {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--violet));
+  z-index: 1;
+  transition: width 1s ease;
+}
+.p-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+.p-step-dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--bg-base);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+.p-step.done .p-step-dot  { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.p-step.active .p-step-dot { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 0 12px rgba(79,142,247,0.5); }
+.p-step-label { font-size: 11px; color: var(--text-muted); text-align: center; max-width: 60px; }
+.p-step.done .p-step-label { color: var(--emerald); }
+.p-step.active .p-step-label { color: var(--blue); }
+
+/* ─── Loan Details Grid ──────────────────────────────────── */
+.loan-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.loan-detail-item { }
+.loan-detail-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.loan-detail-value { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+
+/* ─── EMI Calculator ─────────────────────────────────────── */
+.emi-calculator {
+  padding: 28px;
+}
+.slider-group { margin-bottom: 24px; }
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.slider-label { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+.slider-value {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.emi-result {
+  background: linear-gradient(135deg, rgba(79,142,247,0.1), rgba(139,92,246,0.06));
+  border: 1px solid rgba(79,142,247,0.2);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  margin: 24px 0;
+}
+.emi-label { font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
+.emi-amount {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.emi-sub { font-size: 12px; color: var(--text-muted); }
+
+.emi-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.emi-summary-item { text-align: center; }
+.emi-summary-value { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.emi-summary-label { font-size: 12px; color: var(--text-muted); }
+
+/* Amortization Table */
+.amortization-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--blue);
+  cursor: pointer;
+  margin-bottom: 16px;
+  background: none;
+  border: none;
+}
+.amortization-table-wrap { max-height: 320px; overflow-y: auto; }
+
+/* ─── Document Upload Tracker ────────────────────────────── */
+.doc-list { display: flex; flex-direction: column; gap: 12px; }
+.doc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  transition: var(--transition);
+}
+.doc-item:hover { border-color: var(--border-glow); }
+.doc-left { display: flex; align-items: center; gap: 12px; }
+.doc-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.doc-icon.uploaded { background: rgba(16,185,129,0.12); color: var(--emerald); }
+.doc-icon.pending  { background: rgba(245,158,11,0.12); color: var(--amber); }
+.doc-icon.missing  { background: rgba(244,63,94,0.12); color: var(--rose); }
+.doc-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+.doc-name span { font-size: 11px; color: var(--rose); margin-left: 4px; }
+.doc-status-text { font-size: 12px; }
+.doc-status-text.uploaded { color: var(--emerald); }
+.doc-status-text.pending  { color: var(--amber); }
+.doc-status-text.missing  { color: var(--rose); }
+.doc-upload-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--blue);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.doc-upload-btn:hover { border-color: var(--blue); background: rgba(79,142,247,0.08); }
+
+/* ─── Apply Loan Multi-Step Form ─────────────────────────── */
+.form-step { display: none; }
+.form-step.active { display: block; animation: fadeUp 0.3s ease; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.form-grid.full { grid-template-columns: 1fr; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+.step-nav { display: flex; justify-content: space-between; margin-top: 28px; }
+
+/* ─── Application History ────────────────────────────────── */
+.history-card {
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  cursor: default;
+}
+.history-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.history-loan-id { font-size: 12px; color: var(--text-muted); font-family: monospace; }
+.history-card-bottom {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.history-detail { }
+.history-detail-label { font-size: 11px; color: var(--text-muted); }
+.history-detail-value { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+
+@media (max-width: 768px) {
+  .customer-layout { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    gap: 4px;
+  }
+  .sidebar-section { display: none; }
+  .sidebar-item { flex: 1; justify-content: center; padding: 8px; }
+  .sidebar-item span { display: none; }
+  .customer-main { padding: 16px; }
+}

@@ -1,0 +1,236 @@
+/* ============================================================
+   LoanFlow — Landing / Role Selector Page
+   ============================================================ */
+
+/* ─── Background ─────────────────────────────────────────── */
+#portal-landing {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+/* Animated gradient orbs */
+#portal-landing::before,
+#portal-landing::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: orbFloat 8s ease-in-out infinite alternate;
+}
+#portal-landing::before {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+  top: -200px; left: -200px;
+}
+#portal-landing::after {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(139,92,246,0.10) 0%, transparent 70%);
+  bottom: -150px; right: -150px;
+  animation-delay: -4s;
+}
+@keyframes orbFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 40px) scale(1.05); }
+}
+
+/* Grid lines overlay */
+.landing-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* ─── Landing Content ────────────────────────────────────── */
+.landing-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+  max-width: 920px;
+}
+
+.landing-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.6s ease both;
+}
+.landing-logo-icon {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--blue), var(--violet));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 8px 32px rgba(79,142,247,0.4);
+}
+.landing-logo-text {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, var(--blue-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-tagline {
+  font-family: var(--font-heading);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+.landing-tagline span {
+  background: linear-gradient(135deg, var(--blue), var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-description {
+  font-size: 17px;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto 48px;
+  line-height: 1.7;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+
+/* ─── Role Cards ─────────────────────────────────────────── */
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+
+.role-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 36px 28px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+}
+.role-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xl);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.role-card.customer::before { background: radial-gradient(ellipse at top, rgba(79,142,247,0.15), transparent 70%); }
+.role-card.officer::before  { background: radial-gradient(ellipse at top, rgba(16,185,129,0.15), transparent 70%); }
+.role-card.manager::before  { background: radial-gradient(ellipse at top, rgba(139,92,246,0.15), transparent 70%); }
+.role-card:hover::before { opacity: 1; }
+
+.role-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+.role-card.customer:hover { border-color: rgba(79,142,247,0.4); box-shadow: 0 20px 50px rgba(79,142,247,0.15); }
+.role-card.officer:hover  { border-color: rgba(16,185,129,0.4); box-shadow: 0 20px 50px rgba(16,185,129,0.15); }
+.role-card.manager:hover  { border-color: rgba(139,92,246,0.4); box-shadow: 0 20px 50px rgba(139,92,246,0.15); }
+
+.role-icon {
+  width: 72px; height: 72px;
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 20px;
+  transition: var(--transition);
+}
+.role-card.customer .role-icon { background: rgba(79,142,247,0.12); }
+.role-card.officer  .role-icon { background: rgba(16,185,129,0.12); }
+.role-card.manager  .role-icon { background: rgba(139,92,246,0.12); }
+.role-card:hover .role-icon { transform: scale(1.1) rotate(-5deg); }
+
+.role-emoji { font-size: 36px; }
+
+.role-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.role-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.role-features {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.role-features li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.role-features li i {
+  font-size: 12px;
+  width: 18px;
+  flex-shrink: 0;
+}
+.role-card.customer .role-features li i { color: var(--blue); }
+.role-card.officer  .role-features li i { color: var(--emerald); }
+.role-card.manager  .role-features li i { color: var(--violet); }
+
+.role-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+  width: 100%;
+  justify-content: center;
+}
+.role-card.customer .role-cta { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #fff; }
+.role-card.officer  .role-cta { background: linear-gradient(135deg, var(--emerald), #059669); color: #fff; }
+.role-card.manager  .role-cta { background: linear-gradient(135deg, var(--violet), #6d28d9); color: #fff; }
+.role-card:hover .role-cta { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+/* ─── Footer ─────────────────────────────────────────────── */
+.landing-footer {
+  margin-top: 48px;
+  font-size: 13px;
+  color: var(--text-muted);
+  animation: fadeUp 0.6s ease 0.4s both;
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .role-cards { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .landing-tagline { font-size: 30px; }
+}

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoanFlow — Loan Application & Approval Tracker</title>
+  <meta name="description" content="LoanFlow is a modern loan management platform offering real-time application tracking, EMI calculation, officer workflows, and branch analytics.">
+  <meta name="keywords" content="loan application, EMI calculator, loan tracker, bank officer dashboard, branch analytics, CIBIL score">
+  <meta property="og:title" content="LoanFlow — Loan Application & Approval Tracker">
+  <meta property="og:description" content="Streamlined loan lifecycle management for customers, officers, and branch managers.">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/customer.css">
+  <link rel="stylesheet" href="css/officer.css">
+  <link rel="stylesheet" href="css/manager.css">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TOAST CONTAINER
+═══════════════════════════════════════════════════════════ -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PORTAL: LANDING
+═══════════════════════════════════════════════════════════ -->
+<div id="portal-landing">
+  <div class="landing-grid"></div>
+  <div class="landing-content">
+    <div class="landing-logo">
+      <div class="landing-logo-icon">🏦</div>
+      <div class="landing-logo-text">LoanFlow</div>
+    </div>
+
+    <h1 class="landing-tagline">
+      Smarter Loans,<br><span>Faster Decisions</span>
+    </h1>
+    <p class="landing-description">
+      End-to-end loan lifecycle management — from application to disbursement.
+      Built for customers, officers, and branch managers.
+    </p>
+
+    <div class="role-cards">
+      <!-- Customer -->
+      <a class="role-card customer" href="#customer" id="role-customer">
+        <div class="role-icon"><span class="role-emoji">📱</span></div>
+        <div class="role-title">Customer Portal</div>
+        <div class="role-subtitle">Apply, track, and manage your loan applications with ease.</div>
+        <ul class="role-features">
+          <li><i class="fas fa-check"></i> Loan application status tracker</li>
+          <li><i class="fas fa-check"></i> Interactive EMI calculator</li>
+          <li><i class="fas fa-check"></i> Document upload tracker</li>
+          <li><i class="fas fa-check"></i> Application history timeline</li>
+        </ul>
+        <div class="role-cta">Enter as Customer <i class="fas fa-arrow-right"></i></div>
+      </a>
+
+      <!-- Bank Officer -->
+      <a class="role-card officer" href="#officer" id="role-officer">
+        <div class="role-icon"><span class="role-emoji">🖥️</span></div>
+        <div class="role-title">Bank Officer</div>
+        <div class="role-subtitle">Review applications, assess credit risk, and make decisions.</div>
+        <ul class="role-features">
+          <li><i class="fas fa-check"></i> Application queue management</li>
+          <li><i class="fas fa-check"></i> CIBIL score gauge & eligibility</li>
+          <li><i class="fas fa-check"></i> Approve / Reject workflow</li>
+          <li><i class="fas fa-check"></i> Real-time stats dashboard</li>
+        </ul>
+        <div class="role-cta">Enter as Officer <i class="fas fa-arrow-right"></i></div>
+      </a>
+
+      <!-- Branch Manager -->
+      <a class="role-card manager" href="#manager" id="role-manager">
+        <div class="role-icon"><span class="role-emoji">📊</span></div>
+        <div class="role-title">Branch Manager</div>
+        <div class="role-subtitle">Monitor KPIs, track disbursements, and manage NPA risk.</div>
+        <ul class="role-features">
+          <li><i class="fas fa-check"></i> Disbursement KPI analytics</li>
+          <li><i class="fas fa-check"></i> Approval rate & trend charts</li>
+          <li><i class="fas fa-check"></i> NPA risk alerts panel</li>
+          <li><i class="fas fa-check"></i> TAT heatmap by loan type</li>
+        </ul>
+        <div class="role-cta">Enter as Manager <i class="fas fa-arrow-right"></i></div>
+      </a>
+    </div>
+
+    <div class="landing-footer">
+      <span>🔒 Demo environment — no real financial data is processed</span>
+      &nbsp;·&nbsp;
+      <span>LoanFlow v1.0 · Built with ❤️ for freshers</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PORTAL: CUSTOMER
+═══════════════════════════════════════════════════════════ -->
+<div id="portal-customer">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="#landing">
+      <div class="brand-icon">🏦</div>
+      LoanFlow
+    </a>
+    <ul class="navbar-nav" id="cust-nav">
+      <li><a href="#" onclick="window._showCustomerView('dashboard')" id="cust-nav-dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="#" onclick="window._showCustomerView('apply')" id="cust-nav-apply"><i class="fas fa-plus-circle"></i> Apply</a></li>
+      <li><a href="#" onclick="window._showCustomerView('emi')" id="cust-nav-emi"><i class="fas fa-calculator"></i> EMI Calc</a></li>
+      <li><a href="#" onclick="window._showCustomerView('documents')" id="cust-nav-docs"><i class="fas fa-folder"></i> Documents</a></li>
+    </ul>
+    <div class="navbar-right">
+      <div class="avatar" id="cust-avatar" title="Arjun Mehta">AM</div>
+      <a href="#landing" class="btn btn-ghost btn-sm"><i class="fas fa-sign-out-alt"></i> Exit</a>
+    </div>
+  </nav>
+
+  <!-- Layout -->
+  <div class="customer-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">Navigation</div>
+      <button class="sidebar-item active" data-view="dashboard" onclick="window._showCustomerView('dashboard')">
+        <i class="fas fa-th-large"></i><span>Dashboard</span>
+      </button>
+      <button class="sidebar-item" data-view="apply" onclick="window._showCustomerView('apply')">
+        <i class="fas fa-plus-circle"></i><span>Apply for Loan</span>
+      </button>
+      <button class="sidebar-item" data-view="emi" onclick="window._showCustomerView('emi')">
+        <i class="fas fa-calculator"></i><span>EMI Calculator</span>
+      </button>
+      <div class="sidebar-section">Tracking</div>
+      <button class="sidebar-item" data-view="documents" onclick="window._showCustomerView('documents')">
+        <i class="fas fa-folder-open"></i><span>Documents</span>
+      </button>
+      <button class="sidebar-item" data-view="history" onclick="window._showCustomerView('history')">
+        <i class="fas fa-history"></i><span>History</span>
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="customer-main">
+      <!-- Dashboard View -->
+      <div class="customer-view active" id="cust-view-dashboard">
+        <div class="welcome-banner fade-up">
+          <div>
+            <div class="welcome-title">Welcome back, <span id="cust-welcome-name">Arjun</span> 👋</div>
+            <div class="welcome-sub">Here's an overview of your loan activity</div>
+          </div>
+          <button class="btn btn-primary" onclick="window._showCustomerView('apply')">
+            <i class="fas fa-plus"></i> New Application
+          </button>
+        </div>
+
+        <!-- Mini KPIs -->
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:28px">
+          <div class="glass-card kpi-card blue fade-up fade-up-d1">
+            <div class="kpi-icon blue"><i class="fas fa-file-alt"></i></div>
+            <div class="kpi-value" id="cust-app-count">0</div>
+            <div class="kpi-label">Total Applications</div>
+          </div>
+          <div class="glass-card kpi-card emerald fade-up fade-up-d2">
+            <div class="kpi-icon emerald"><i class="fas fa-rupee-sign"></i></div>
+            <div class="kpi-value" id="cust-total-disbursed">₹0</div>
+            <div class="kpi-label">Total Disbursed</div>
+          </div>
+          <div class="glass-card kpi-card violet fade-up fade-up-d3">
+            <div class="kpi-icon violet"><i class="fas fa-chart-bar"></i></div>
+            <div class="kpi-value" id="cust-cibil">—</div>
+            <div class="kpi-label">CIBIL Score</div>
+          </div>
+        </div>
+
+        <!-- Active Loan -->
+        <div class="section-title fade-up"><i class="fas fa-bolt"></i> Active Application</div>
+        <div id="cust-active-loan"></div>
+      </div>
+
+      <!-- Apply View -->
+      <div class="customer-view" id="cust-view-apply"></div>
+
+      <!-- EMI Calculator View -->
+      <div class="customer-view" id="cust-view-emi"></div>
+
+      <!-- Documents View -->
+      <div class="customer-view" id="cust-view-documents"></div>
+
+      <!-- History View -->
+      <div class="customer-view" id="cust-view-history"></div>
+    </main>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PORTAL: OFFICER
+═══════════════════════════════════════════════════════════ -->
+<div id="portal-officer">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="#landing">
+      <div class="brand-icon">🏦</div>
+      LoanFlow
+    </a>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:12px;color:var(--text-muted)">Bank Officer</span>
+      <span class="badge badge-info">Andheri West Branch</span>
+    </div>
+    <div class="navbar-right">
+      <div style="text-align:right;margin-right:4px">
+        <div style="font-size:14px;font-weight:600" id="officer-name-txt">Rajesh Kumar</div>
+        <div style="font-size:11px;color:var(--text-muted)">Loan Officer</div>
+      </div>
+      <div class="avatar" id="officer-avatar-txt">RK</div>
+      <a href="#landing" class="btn btn-ghost btn-sm"><i class="fas fa-sign-out-alt"></i> Exit</a>
+    </div>
+  </nav>
+
+  <div class="officer-layout">
+    <!-- Sidebar -->
+    <aside class="officer-sidebar">
+      <div class="sidebar-section">Officer Menu</div>
+      <button class="sidebar-item active" data-oview="queue" onclick="window._showOfficerView('queue')">
+        <i class="fas fa-list-ul"></i><span>Application Queue</span>
+      </button>
+      <div class="sidebar-section">Today's Stats</div>
+      <div style="padding:12px 14px;font-size:13px;color:var(--text-secondary)">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Pending</span><span style="color:var(--amber)" id="side-pending">—</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Under Review</span><span style="color:var(--cyan)" id="side-review">—</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Escalated</span><span style="color:var(--violet)" id="side-escalated">—</span></div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="officer-main">
+      <!-- Stats Bar -->
+      <div class="stats-bar fade-up">
+        <div class="stat-chip">
+          <div class="stat-chip-icon" style="background:rgba(245,158,11,0.12);color:var(--amber)"><i class="fas fa-hourglass-half"></i></div>
+          <div><div class="stat-chip-value" id="stat-pending">0</div><div class="stat-chip-label">Pending</div></div>
+        </div>
+        <div class="stat-chip">
+          <div class="stat-chip-icon" style="background:rgba(6,182,212,0.12);color:var(--cyan)"><i class="fas fa-eye"></i></div>
+          <div><div class="stat-chip-value" id="stat-review">0</div><div class="stat-chip-label">Under Review</div></div>
+        </div>
+        <div class="stat-chip">
+          <div class="stat-chip-icon" style="background:rgba(16,185,129,0.12);color:var(--emerald)"><i class="fas fa-check-double"></i></div>
+          <div><div class="stat-chip-value" id="stat-today">0</div><div class="stat-chip-label">Decided Today</div></div>
+        </div>
+        <div class="stat-chip">
+          <div class="stat-chip-icon" style="background:rgba(139,92,246,0.12);color:var(--violet)"><i class="fas fa-arrow-up"></i></div>
+          <div><div class="stat-chip-value" id="stat-escalated">0</div><div class="stat-chip-label">Escalated</div></div>
+        </div>
+      </div>
+
+      <!-- Queue View -->
+      <div class="officer-view active" id="off-view-queue">
+        <div class="page-header">
+          <div class="page-title">Application Queue</div>
+          <div class="page-subtitle">Review and process loan applications</div>
+        </div>
+
+        <div class="filter-bar fade-up">
+          <div class="filter-search">
+            <i class="fas fa-search"></i>
+            <input class="form-control" id="queue-search" placeholder="Search by name, ID, or loan type..."
+              oninput="window._searchQueue(this.value)">
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" onclick="window._setQueueFilter('all',this)">All</button>
+            <button class="filter-tab" onclick="window._setQueueFilter('pending',this)">Pending</button>
+            <button class="filter-tab" onclick="window._setQueueFilter('under-review',this)">Under Review</button>
+            <button class="filter-tab" onclick="window._setQueueFilter('escalated',this)">Escalated</button>
+            <button class="filter-tab" onclick="window._setQueueFilter('approved',this)">Approved</button>
+            <button class="filter-tab" onclick="window._setQueueFilter('rejected',this)">Rejected</button>
+          </div>
+        </div>
+
+        <div class="queue-count" id="queue-count"></div>
+
+        <div class="table-wrapper fade-up">
+          <table>
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>Loan Type</th>
+                <th>Amount</th>
+                <th>CIBIL</th>
+                <th>Status</th>
+                <th>Applied On</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="queue-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detail View -->
+      <div class="officer-view" id="off-view-detail"></div>
+    </main>
+  </div>
+</div>
+
+<!-- Decision Modal -->
+<div class="modal-overlay" id="decision-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="decision-modal-title">Decision</div>
+      <button class="modal-close" onclick="window._closeDecisionModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="decision-modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="window._closeDecisionModal()">Cancel</button>
+      <button class="btn btn-success" id="decision-confirm-btn" onclick="window._confirmDecision()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PORTAL: BRANCH MANAGER
+═══════════════════════════════════════════════════════════ -->
+<div id="portal-manager">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="#landing">
+      <div class="brand-icon">🏦</div>
+      LoanFlow
+    </a>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="badge badge-accent"><i class="fas fa-crown" style="margin-right:4px"></i>Branch Manager</span>
+      <span style="font-size:12px;color:var(--text-muted)">Andheri West Branch · FY 2024</span>
+    </div>
+    <div class="navbar-right">
+      <div class="avatar" style="background:linear-gradient(135deg,var(--violet),#6d28d9)">SM</div>
+      <a href="#landing" class="btn btn-ghost btn-sm"><i class="fas fa-sign-out-alt"></i> Exit</a>
+    </div>
+  </nav>
+
+  <div class="manager-wrapper">
+    <!-- Page Header -->
+    <div class="page-header fade-up">
+      <div class="page-title">Branch Analytics Dashboard</div>
+      <div class="page-subtitle">Real-time performance metrics and risk overview</div>
+    </div>
+
+    <!-- KPI Grid -->
+    <div class="kpi-grid fade-up fade-up-d1">
+      <div class="glass-card kpi-card blue">
+        <div class="kpi-icon blue"><i class="fas fa-rupee-sign"></i></div>
+        <div class="kpi-value" id="kpi-disbursed">₹27.5Cr</div>
+        <div class="kpi-label">Total Disbursed</div>
+        <div class="kpi-change up"><i class="fas fa-arrow-up"></i>+12.4% vs last year</div>
+      </div>
+      <div class="glass-card kpi-card violet">
+        <div class="kpi-icon violet"><i class="fas fa-file-alt"></i></div>
+        <div class="kpi-value" id="kpi-apps">196</div>
+        <div class="kpi-label">Total Applications</div>
+        <div class="kpi-change up"><i class="fas fa-arrow-up"></i>+8.2% vs last year</div>
+      </div>
+      <div class="glass-card kpi-card emerald">
+        <div class="kpi-icon emerald"><i class="fas fa-check-circle"></i></div>
+        <div class="kpi-value" id="kpi-approval">78.6%</div>
+        <div class="kpi-label">Approval Rate</div>
+        <div class="kpi-change up"><i class="fas fa-arrow-up"></i>+1.8% vs last month</div>
+      </div>
+      <div class="glass-card kpi-card amber">
+        <div class="kpi-icon amber"><i class="fas fa-clock"></i></div>
+        <div class="kpi-value" id="kpi-tat">2.4d</div>
+        <div class="kpi-label">Avg. TAT (Days)</div>
+        <div class="kpi-change up"><i class="fas fa-arrow-down"></i>-0.3d improved</div>
+      </div>
+      <div class="glass-card kpi-card rose">
+        <div class="kpi-icon rose"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="kpi-value" id="kpi-npa">3.2%</div>
+        <div class="kpi-label">NPA Ratio</div>
+        <div class="kpi-change down"><i class="fas fa-arrow-up"></i>+0.2% needs attention</div>
+      </div>
+      <div class="glass-card kpi-card blue">
+        <div class="kpi-icon blue"><i class="fas fa-calendar-check"></i></div>
+        <div class="kpi-value" id="kpi-monthly">₹3.5Cr</div>
+        <div class="kpi-label">Disbursed This Month</div>
+        <div class="kpi-change up"><i class="fas fa-arrow-up"></i>+18.5% vs last month</div>
+      </div>
+      <div class="glass-card kpi-card amber">
+        <div class="kpi-icon amber"><i class="fas fa-hourglass-half"></i></div>
+        <div class="kpi-value" id="kpi-queue">12</div>
+        <div class="kpi-label">Pending Queue</div>
+        <div class="kpi-change up"><i class="fas fa-arrow-down"></i>-3 from yesterday</div>
+      </div>
+      <div class="glass-card kpi-card emerald">
+        <div class="kpi-icon emerald"><i class="fas fa-chart-bar"></i></div>
+        <div class="kpi-value" id="kpi-cibil">712</div>
+        <div class="kpi-label">Avg. CIBIL Score</div>
+        <div class="kpi-change up"><i class="fas fa-arrow-up"></i>+5 vs last quarter</div>
+      </div>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="charts-grid fade-up fade-up-d2">
+      <!-- Disbursement Chart -->
+      <div class="glass-card chart-card">
+        <div class="chart-card-header">
+          <div class="chart-title"><i class="fas fa-chart-bar" style="color:var(--blue);margin-right:8px"></i>Monthly Disbursement</div>
+          <select class="chart-period-select">
+            <option>Last 12 Months</option>
+            <option>Last 6 Months</option>
+          </select>
+        </div>
+        <div class="chart-container">
+          <canvas id="disbursement-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Loan Type Distribution -->
+      <div class="glass-card chart-card">
+        <div class="chart-card-header">
+          <div class="chart-title"><i class="fas fa-pie-chart" style="color:var(--violet);margin-right:8px"></i>Loan Mix</div>
+        </div>
+        <div id="loan-distribution"></div>
+      </div>
+    </div>
+
+    <!-- Approval Trend -->
+    <div class="glass-card chart-card" style="margin-bottom:28px">
+      <div class="chart-card-header">
+        <div class="chart-title"><i class="fas fa-chart-line" style="color:var(--emerald);margin-right:8px"></i>Approval vs Rejection Trend</div>
+        <select class="chart-period-select">
+          <option>Last 12 Months</option>
+        </select>
+      </div>
+      <div class="chart-container" style="height:240px">
+        <canvas id="trend-chart"></canvas>
+      </div>
+    </div>
+
+    <!-- NPA Alerts -->
+    <div class="npa-section fade-up">
+      <div class="npa-header">
+        <div class="section-title" style="margin-bottom:0"><i class="fas fa-exclamation-triangle" style="color:var(--rose)"></i> NPA Alerts</div>
+        <span class="npa-alert-badge"><i class="fas fa-bell"></i> 4 Active Alerts</span>
+      </div>
+      <div class="npa-table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Borrower</th>
+              <th>Loan ID</th>
+              <th>Loan Amount</th>
+              <th>Outstanding</th>
+              <th>DPD</th>
+              <th>Last Payment</th>
+              <th>Risk</th>
+            </tr>
+          </thead>
+          <tbody id="npa-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAT Heatmap -->
+    <div class="tat-section glass-card chart-card fade-up" style="margin-top:28px">
+      <div class="chart-card-header">
+        <div class="chart-title"><i class="fas fa-th" style="color:var(--amber);margin-right:8px"></i>TAT Heatmap (Avg Days to Process)</div>
+      </div>
+      <div id="tat-heatmap"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN APP SCRIPT
+═══════════════════════════════════════════════════════════ -->
+<script type="module">
+import { router } from './js/router.js';
+import { initCustomer } from './js/customer.js';
+import { initOfficer } from './js/officer.js';
+import { initManager } from './js/manager.js';
+
+// Global toast function
+window.showToast = function(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+  const toast = document.createElement('div');
+  const icons = { success: 'fa-check-circle', error: 'fa-times-circle', info: 'fa-info-circle' };
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i>${message}`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.animation = 'toastOut 0.3s ease forwards';
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+};
+
+// Route handlers
+router
+  .on('landing', () => {})
+  .on('customer', () => initCustomer())
+  .on('officer',  () => initOfficer())
+  .on('manager',  () => initManager());
+
+router.start();
+</script>
+
+</body>
+</html>
